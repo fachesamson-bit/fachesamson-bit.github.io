@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samson Kehinde Fache | Engineering Expert Portfolio</title>
+<meta name="description" content="Samson Kehinde Fache: AI coding-task evaluation, LLM evaluation and data quality. Aeronautical engineer, remote from Nigeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f1f3d; --navy-2:#16294d; --ink:#1b2437; --muted:#5b6578;
+    --line:#e3e7ef; --bg:#f6f8fb; --card:#ffffff; --accent:#2f6fed; --accent-soft:#e8f0ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,31,61,.96);backdrop-filter:blur(6px)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  nav .brand{color:#fff;font-weight:600;letter-spacing:.2px}
+  nav ul{list-style:none;display:flex;gap:22px}
+  nav ul a{color:#c9d4ea;font-size:14px}
+  nav ul a:hover{color:#fff;text-decoration:none}
+
+  header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 60%,#23406f 100%);color:#fff;padding:72px 0 64px}
+  header .wrap{display:grid;grid-template-columns:220px 1fr;gap:44px;align-items:center}
+  header img{width:220px;height:220px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.18)}
+  .eyebrow{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#9fb6e3;margin-bottom:10px}
+  header h1{font-size:42px;line-height:1.15;font-weight:700;margin-bottom:12px}
+  header .role{font-size:18px;color:#dbe4f5;margin-bottom:18px}
+  header .meta{font-size:14px;color:#aebcd8;margin-bottom:24px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600}
+  .btn.primary{background:#fff;color:var(--navy)}
+  .btn.ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+  .btn:hover{text-decoration:none;opacity:.9}
+
+  .stats{margin-top:-34px}
+  .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center;box-shadow:0 6px 18px rgba(15,31,61,.06)}
+  .stat b{display:block;font-size:28px;color:var(--navy)}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  section{padding:64px 0 8px}
+  h2{font-size:26px;color:var(--navy);margin-bottom:8px}
+  .lead{color:var(--muted);margin-bottom:28px;max-width:760px}
+
+  .pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:step}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;position:relative}
+  .step::before{counter-increment:step;content:"0" counter(step);font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:20px;display:inline-block;margin-bottom:10px}
+  .step h3{font-size:15px;margin-bottom:6px}
+  .step p{font-size:13.5px;color:var(--muted)}
+
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+  .proj:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
+  .proj .tag{font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .proj h3{font-size:16px;color:var(--ink);margin-bottom:8px}
+  .proj p{font-size:14px;color:var(--muted);flex:1}
+  .proj .repo{font-size:12px;color:var(--muted);margin-top:14px}
+  .proj.featured{grid-column:span 3;background:var(--navy);border-color:var(--navy)}
+  .proj.featured h3{color:#fff;font-size:19px}
+  .proj.featured p,.proj.featured .repo{color:#c9d4ea}
+  .proj.featured .tag{color:#9fb6e3}
+
+  .eng{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ecard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+  .ecard:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
+  .ecard img{width:100%;height:190px;object-fit:contain;background:#fff;border-bottom:1px solid var(--line);padding:8px}
+  .ecard .body{padding:18px 20px;display:flex;flex-direction:column;flex:1}
+  .ecard .tag{font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .ecard h3{font-size:16px;color:var(--ink);margin-bottom:8px}
+  .ecard p{font-size:14px;color:var(--muted);flex:1}
+  .ecard ul{font-size:13px;color:var(--ink);padding-left:16px;margin-top:10px}
+  .ecard .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .ecard .meta span{font-size:11.5px;background:var(--accent-soft);color:var(--navy);border-radius:20px;padding:2px 9px}
+  .note{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--navy);border-radius:12px;overflow:hidden;margin-top:18px}
+  .note .txt{padding:28px 30px;color:#c9d4ea}
+  .note .tag{font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:#9fb6e3;margin-bottom:8px}
+  .note h3{color:#fff;font-size:20px;line-height:1.3;margin-bottom:10px}
+  .note p{font-size:14.5px;margin-bottom:10px}
+  .note ul{font-size:14px;padding-left:18px;margin-bottom:16px}
+  .note .btns a{font-size:13.5px}
+  .note img{width:100%;height:100%;object-fit:contain;background:#fff;padding:14px}
+  .timeline{border-left:2px solid var(--line);margin-left:6px}
+  .job{position:relative;padding:0 0 26px 26px}
+  .job::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+  .job.past::before{border-color:#b7c3da}
+  .job h3{font-size:16px}
+  .job .when{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .job ul{padding-left:18px;font-size:14.5px}
+  .job li{margin-bottom:3px}
+  .job .win{background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:14px;margin-top:8px}
+  details{margin-top:6px}
+  summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;margin:0 0 18px 26px}
+
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .skill h3{font-size:15px;margin-bottom:10px;color:var(--navy)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:3px 10px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .box h3{font-size:16px;margin-bottom:4px}
+  .box .sub{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+  blockquote{background:var(--card);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:22px 26px;font-size:16px;color:var(--ink)}
+  blockquote cite{display:block;margin-top:10px;font-size:13.5px;color:var(--muted);font-style:normal}
+
+  footer{margin-top:72px;background:var(--navy);color:#c9d4ea;padding:44px 0}
+  footer h2{color:#fff}
+  footer .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+  footer .links a{color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:9px 16px;font-size:14px}
+  footer small{display:block;margin-top:28px;color:#8797b8;font-size:12.5px}
+
+  @media (max-width:860px){
+    header .wrap{grid-template-columns:1fr;text-align:center}
+    header img{margin:0 auto;width:170px;height:170px}
+    .btns{justify-content:center}
+    header h1{font-size:32px}
+    .stats .grid{grid-template-columns:repeat(2,1fr)}
+    .pipeline{grid-template-columns:1fr 1fr}
+    .projects{grid-template-columns:1fr}
+    .eng,.note{grid-template-columns:1fr}
+    .proj.featured{grid-column:span 1}
+    .skills,.two{grid-template-columns:1fr}
+    nav ul{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Samson Fache</a>
+    <ul>
+      <li><a href="#engineering">Engineering</a></li>
+      <li><a href="#workflow">Workflow</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <img src="assets/samson.jpg" alt="Portrait of Samson Kehinde Fache">
+    <div>
+      <div class="eyebrow">Engineering Expert Portfolio</div>
+      <h1>Samson Kehinde Fache</h1>
+      <p class="role">AI Coding-Task Evaluation · LLM Evaluation · AI Training &amp; Data Quality</p>
+      <p class="meta">B.Eng. Aeronautical &amp; Astronautical Engineering · Nigeria (Remote, UTC+1) · English &amp; Yoruba · Open to full-time and contract roles</p>
+      <div class="btns">
+        <a class="btn primary" href="#engineering">View projects</a>
+        <a class="btn ghost" href="https://github.com/fachesamson-bit">GitHub</a>
+        <a class="btn ghost" href="https://linkedin.com/in/samson-fache-9160311a3">LinkedIn</a>
+        <a class="btn ghost" href="mailto:fachesamson@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap grid">
+    <div class="stat"><b>5,000+</b><span>AI evaluation tasks completed</span></div>
+    <div class="stat"><b>98%</b><span>QA acceptance rate</span></div>
+    <div class="stat"><b>13</b><span>remote engagements on 6 platforms</span></div>
+    <div class="stat"><b>30+</b><span>test cases per coding task</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="lead">I am an AI research and evaluation specialist with an engineering degree and 4+ years of remote AI work since 2022. My current focus is AI-generated programming tasks: I refine problem statements, check brute-force and optimized solutions, write test suites of 30+ cases, and verify everything in Docker. I also review AI responses for factuality, safety and helpfulness, and I write feedback that a reviewer can check and defend.</p>
+    <p class="lead">My engineering training is in aeronautics. Below are three analysis codes I built in that field, each tested against exact or published answers, and a technical note on how to tell whether engineering code is correct.</p>
+  </div>
+</section>
+
+<section id="engineering">
+  <div class="wrap">
+    <h2>Engineering projects</h2>
+    <p class="lead">Simulation and analysis code in Python with plots, automated tests and continuous integration. Each repository states its references, its limits, and how it was checked.</p>
+    <div class="eng">
+      <a class="ecard" href="https://github.com/fachesamson-bit/airfoil-panel-method">
+        <img src="assets/projects/panel.jpg" alt="Surface pressure on a NACA 2412 airfoil" loading="lazy">
+        <div class="body">
+          <div class="tag">Aerodynamics</div>
+          <h3>Airfoil Panel Method</h3>
+          <p>Hess-Smith panel method for inviscid flow around NACA 4-digit airfoils: surface pressure, lift and pitching moment.</p>
+          <ul>
+            <li>Cylinder benchmark exact to 7e-15</li>
+            <li>NACA 2412 zero-lift angle within 0.05° of thin-airfoil theory</li>
+            <li>Lift converges at observed order 1.08</li>
+          </ul>
+          <div class="meta"><span>Python</span><span>NumPy</span><span>17 tests</span></div>
+        </div>
+      </a>
+      <a class="ecard" href="https://github.com/fachesamson-bit/wing-beam-fem">
+        <img src="assets/projects/beam.jpg" alt="Wing spar deflection and bending moment" loading="lazy">
+        <div class="body">
+          <div class="tag">Structures</div>
+          <h3>Wing Beam FEM</h3>
+          <p>Finite element model of a tapered wing spar under elliptic lift at limit load: deflection, bending moment and vibration modes.</p>
+          <ul>
+            <li>Tip deflection 14.6 cm at load factor 3.8</li>
+            <li>Exact cantilever deflections to 1e-9</li>
+            <li>Frequencies converge at 4th order, as theory predicts</li>
+          </ul>
+          <div class="meta"><span>Python</span><span>SciPy</span><span>14 tests</span></div>
+        </div>
+      </a>
+      <a class="ecard" href="https://github.com/fachesamson-bit/aircraft-performance">
+        <img src="assets/projects/perf.jpg" alt="Power required and available curves" loading="lazy">
+        <div class="body">
+          <div class="tag">Flight mechanics</div>
+          <h3>Aircraft Performance</h3>
+          <p>Standard atmosphere, power curves, climb rate, ceilings and range for a four-seat piston aircraft.</p>
+          <ul>
+            <li>847 ft/min climb, 5,131 m service ceiling</li>
+            <li>ISA checked against published tables</li>
+            <li>Closed-form range matches ODE simulation to 1e-14</li>
+          </ul>
+          <div class="meta"><span>Python</span><span>SciPy</span><span>20 tests</span></div>
+        </div>
+      </a>
+    </div>
+    <div class="note">
+      <div class="txt">
+        <div class="tag">Technical note TN-2026-01</div>
+        <h3>Verifying Small Aerospace Analysis Codes: Exact Benchmarks, Observed Order of Accuracy and Fault Injection</h3>
+        <p>I planted 15 known bugs in the three codes to test the test suites. The first suites caught 13. The two misses were bugs that kept the code consistent with itself. Two targeted tests brought detection to 15 of 15.</p>
+        <ul>
+          <li>Test the condition you impose, directly in the solution</li>
+          <li>Compare with something outside the code: exact solutions, published data, hand calculations</li>
+          <li>Use observed order of accuracy as a check</li>
+        </ul>
+        <div class="btns">
+          <a class="btn primary" href="assets/TN-2026-01-verification-note.pdf">Read the note (PDF)</a>
+          <a class="btn ghost" href="https://github.com/fachesamson-bit/engineering-technical-notes">Code and data</a>
+        </div>
+      </div>
+      <img src="assets/projects/note.jpg" alt="Chart of planted faults and test failures" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="wrap">
+    <h2>How I validate an AI coding task</h2>
+    <p class="lead">The end-to-end workflow I built for AI-generated competitive-programming tasks. Each step leaves a record, so the task can be audited and reproduced.</p>
+    <div class="pipeline">
+      <div class="step"><h3>Refine the problem</h3><p>Fix ambiguity, tighten constraints, and align the statement with competitive programming standards.</p></div>
+      <div class="step"><h3>Review solutions</h3><p>Check brute-force and optimized solutions for correctness, efficiency, readability and language compliance.</p></div>
+      <div class="step"><h3>Build test suites</h3><p>Write at least 30 cases per task, including edge cases, and confirm every expected output.</p></div>
+      <div class="step"><h3>Run in Docker</h3><p>Execute solutions in a containerized environment to confirm deterministic, repeatable results.</p></div>
+      <div class="step"><h3>Document</h3><p>Record time and memory complexity, execution limits, difficulty, and plagiarism and similarity checks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>AI evaluation projects</h2>
+    <p class="lead">Nine public repositories covering LLM evaluation, algorithmic validation, search relevance, annotation QA, transcription and multimodal data.</p>
+    <div class="projects">
+      <a class="proj featured" href="https://github.com/fachesamson-bit/Text-Situated-Alignment-Generalist-BA">
+        <div class="tag">Featured · Coding-task validation</div>
+        <h3>Text Situated Alignment (Generalist BA)</h3>
+        <p>A repeatable pipeline for AI-generated competitive-programming tasks: problem refinement, solution verification, 30+ test cases per task, and Docker execution.</p>
+        <div class="repo mono">fachesamson-bit/Text-Situated-Alignment-Generalist-BA →</div>
+      </a>
+      <a class="proj" href="https://github.com/fachesamson-bit/ai-technical-evaluation">
+        <div class="tag">Algorithms</div>
+        <h3>AI Technical Evaluation</h3>
+        <p>Validation of AI-generated technical problems and algorithmic solutions, with edge-case testing and complexity review.</p>
+        <div class="repo mono">ai-technical-evaluation →</div>
+      </a>
+      <a class="proj" href="https://github.com/fachesamson-bit/ai-response-llm-evaluation">
+        <div class="tag">LLM evaluation</div>
+        <h3>AI Response &amp; LLM Evaluation</h3>
+        <p>Rubric-based assessment of model responses for accuracy, safety, helpfulness, hallucination and consistency.</p>
+        <div class="repo mono">ai-response-llm-evaluation →</div>
+      </a>
+      <a class="proj" href="https://github.com/fachesamson-bit/search-relevance-data-quality">
+        <div class="tag">Search</div>
+        <h3>Search Relevance &amp; Data Quality</h3>
+        <p>Relevance, usefulness and accuracy judgments on search results, with classification and error detection.</p>
+        <div class="repo mono">search-relevance-data-quality →</div>
+      </a>
+      <a class="proj" href="https://github.com/fachesamson-bit/ai-data-annotation-quality-assurance">
+        <div class="tag">Annotation QA</div>
+        <h3>AI Data Annotation &amp; Quality Assurance</h3>
+        <p>Text, image, audio and video labeling with intent checks, quality control and guideline compliance.</p>
+        <div class="repo mono">ai-data-annotation-quality-assurance →</div>
+      </a>
+      <a class="proj" href="https://github.com/fachesamson-bit/ai-transcription-language-data">
+        <div class="tag">Language data</div>
+        <h3>AI Transcription &amp; Language Data</h3>
+        <p>Timestamped transcription with speaker labels, grammar and punctuation review, and checks on automated transcripts.</p>
+        <div class="repo mono">ai-transcription-language-data →</div>
+      </a>
+      <a class="proj" href="https://github.com/fachesamson-bit/ai-video-multimodal-evaluation">
+        <div class="tag">Video</div>
+        <h3>AI Video &amp; Multimodal Evaluation</h3>
+        <p>Rating AI-generated and real-world video for visual quality, realism, motion and composition.</p>
+        <div class="repo mono">ai-video-multimodal-evaluation →</div>
+      </a>
+      <a class="proj" href="https://github.com/fachesamson-bit/multimodal-image-research-evaluation">
+        <div class="tag">Image</div>
+        <h3>Multimodal Image Research Evaluation</h3>
+        <p>Visual assessment and research-backed evaluation of image-based model outputs.</p>
+        <div class="repo mono">multimodal-image-research-evaluation →</div>
+      </a>
+      <a class="proj" href="https://github.com/fachesamson-bit/multimodal-ai-data-collection">
+        <div class="tag">Data collection</div>
+        <h3>Multimodal AI Data Collection</h3>
+        <p>First-person (POV) video capture of household activities under strict recording and submission protocols.</p>
+        <div class="repo mono">multimodal-ai-data-collection →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lead">13 remote engagements on Turing, Mindrift, micro1, Clickworker, UHRS and Mercor since 2022.</p>
+    <div class="timeline">
+      <div class="job">
+        <h3>Text Situated Alignment Facilitator (AI Coding-Task Evaluation) · Turing</h3>
+        <div class="when">Nov 2026 to present · Remote · Contract</div>
+        <ul>
+          <li>Review and refine AI-generated programming problem statements for clarity, precision and consistency.</li>
+          <li>Validate brute-force and optimized solutions for correctness, efficiency, readability and language compliance.</li>
+          <li>Build test suites of at least 30 cases, confirm expected outputs, and run solutions in Docker.</li>
+          <li>Run code reviews and plagiarism checks; document complexity, memory limits and difficulty.</li>
+        </ul>
+        <div class="win"><b>Key result:</b> set up a repeatable validation pipeline for AI-generated competitive-programming tasks, published as Text-Situated-Alignment-Generalist-BA.</div>
+      </div>
+      <div class="job">
+        <h3>Engineering Expert (AI Coding-Task Evaluation) · Mercor</h3>
+        <div class="when">Sep 2026 to Dec 2026 · Remote · Contract</div>
+        <ul>
+          <li>Evaluated AI-generated code and programming tasks for correctness, efficiency, readability and adherence to the stated constraints.</li>
+          <li>Reviewed and refined problem statements so each task had one clear, testable interpretation.</li>
+          <li>Checked solutions against edge cases and expected outputs, and flagged logic, complexity and formatting errors.</li>
+          <li>Wrote structured, evidence-based feedback that reviewers could verify against the task and the code.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Verifiable Browsing Tasks Author (AI Web-Research Evaluation) · Mindrift</h3>
+        <div class="when">Sep 2026 to Oct 2026 · Remote · Contract</div>
+        <ul>
+          <li>Researched questions across multiple sources, verified facts and documented evidence for tasks that test AI models.</li>
+          <li>Tested questions against several AI models and assessed the quality of their answers.</li>
+        </ul>
+        <div class="win"><b>Key result:</b> produced browsing tasks with traceable, multi-source evidence for reproducible assessment of AI research accuracy.</div>
+      </div>
+      <div class="job">
+        <h3>Vision Annotator · AI Data &amp; LLM Evaluation Contractor · Turing</h3>
+        <div class="when">Aug 2026 to Sep 2026 · Remote · Contract</div>
+        <ul>
+          <li>Validated AI-generated technical problems and algorithmic solutions for correctness, efficiency, deterministic output and formatting.</li>
+          <li>Assessed multi-step reasoning and data-structure choices; wrote 30+ test cases per task, including edge cases.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Video Annotator · Turing</h3>
+        <div class="when">Jun 2026 to Aug 2026 · Remote · Contract</div>
+        <ul><li>Rated AI-generated and real-world video for visual quality, realism, motion and composition.</li></ul>
+      </div>
+      <details>
+        <summary>Show earlier roles (8)</summary>
+        <div class="job past">
+          <h3>AI Pilot Assistant (AI Training &amp; Response Evaluation) · Mindrift</h3>
+          <div class="when">Jan 2026 to Apr 2026 · Remote · Contract</div>
+          <ul><li>Designed and refined prompts; reviewed AI outputs for accuracy, bias and hallucination; ran annotation and intent checks.</li></ul>
+        </div>
+        <div class="job past">
+          <h3>Home Activities Video Contributor (First-Person AI Data Collection) · micro1</h3>
+          <div class="when">Dec 2025 to May 2026 · Remote · Contract</div>
+          <ul><li>Recorded POV videos of household activities with a head-mounted smartphone under strict capture protocols.</li></ul>
+        </div>
+        <div class="job past">
+          <h3>Transcriptionist · AI Trainer · micro1</h3>
+          <div class="when">Dec 2025 to Mar 2026 · Remote · Full-time</div>
+          <ul><li>Transcribed audio and video with timestamps and speaker labels; reviewed automated transcripts for quality.</li></ul>
+        </div>
+        <div class="job past">
+          <h3>Data Annotation Specialist (AI Data QA) · Clickworker</h3>
+          <div class="when">Jan 2022 to present · Remote · Freelance</div>
+          <ul><li>Annotate and review AI training data using pattern recognition, error detection and contextual analysis.</li></ul>
+        </div>
+        <div class="job past">
+          <h3>Data Annotator · Universal Human Relevance System (UHRS)</h3>
+          <div class="when">Feb 2022 to Oct 2025 · Remote · Part-time</div>
+          <ul><li>Evaluated thousands of search results for relevance and accuracy; labeled text, image and audio data.</li></ul>
+        </div>
+        <div class="job past">
+          <h3>AI Data Annotation &amp; Review Specialist · Mercor</h3>
+          <div class="when">Jan 2023 to Apr 2023 · Remote · Contract</div>
+          <ul><li>Reviewed digital interfaces and workflows, identified UI elements and delivered evidence-based evaluations.</li></ul>
+        </div>
+        <div class="job past">
+          <h3>Video Data Reviewer (Multimodal QA) · Turing</h3>
+          <div class="when">Jan 2022 to Apr 2022 · Remote · Contract</div>
+          <ul><li>Evaluated model outputs and visual datasets for errors, inconsistent labels and timestamp issues.</li></ul>
+        </div>
+        <div class="job past">
+          <h3>Senior Freelance AI Content Evaluator · Turing</h3>
+          <div class="when">Jan 2022 to Mar 2022 · Remote · Contract</div>
+          <ul><li>Applied linguistic analysis and editorial judgment to evaluate AI-generated content.</li></ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lead">Grouped by the kind of work each one supports.</p>
+    <div class="skills">
+      <div class="skill"><h3>Technical &amp; Algorithmic Evaluation</h3><div class="chips">
+        <span class="chip">Problem refinement</span><span class="chip">Algorithm validation</span><span class="chip">Brute-force vs optimized review</span><span class="chip">Test-case design</span><span class="chip">Edge-case testing</span><span class="chip">Code review</span><span class="chip">Plagiarism checks</span><span class="chip">Docker validation</span><span class="chip">Complexity analysis</span></div></div>
+      <div class="skill"><h3>AI Training &amp; LLM Evaluation</h3><div class="chips">
+        <span class="chip">LLM output evaluation</span><span class="chip">Rubric-based scoring</span><span class="chip">Prompt design</span><span class="chip">Hallucination checks</span><span class="chip">Consistency checks</span><span class="chip">Reasoning review</span></div></div>
+      <div class="skill"><h3>Engineering Analysis</h3><div class="chips">
+        <span class="chip">Aerodynamics (panel methods)</span><span class="chip">Finite element analysis</span><span class="chip">Vibration analysis</span><span class="chip">Aircraft performance</span><span class="chip">Numerical methods</span><span class="chip">Code verification</span><span class="chip">Convergence studies</span><span class="chip">Technical writing</span></div></div>
+      <div class="skill"><h3>Research &amp; Verification</h3><div class="chips">
+        <span class="chip">Web research</span><span class="chip">Source verification</span><span class="chip">Fact-checking</span><span class="chip">Evidence gathering</span><span class="chip">Question refinement</span></div></div>
+      <div class="skill"><h3>Data Annotation &amp; QA</h3><div class="chips">
+        <span class="chip">Text, image, audio, video labeling</span><span class="chip">Intent checks</span><span class="chip">Quality control</span><span class="chip">Dataset curation</span><span class="chip">Guideline compliance</span></div></div>
+      <div class="skill"><h3>Multimodal &amp; Transcription</h3><div class="chips">
+        <span class="chip">POV video capture</span><span class="chip">Visual data review</span><span class="chip">Timestamping</span><span class="chip">Speaker labeling</span><span class="chip">Transcript review</span></div></div>
+      <div class="skill"><h3>Tools</h3><div class="chips">
+        <span class="chip">Docker</span><span class="chip">Git &amp; GitHub</span><span class="chip">Python</span><span class="chip">NumPy</span><span class="chip">SciPy</span><span class="chip">Matplotlib</span><span class="chip">pytest</span><span class="chip">GitHub Actions</span><span class="chip">SQL</span><span class="chip">VS Code</span><span class="chip">Jira</span><span class="chip">Notion</span><span class="chip">Labelbox</span><span class="chip">Scale AI</span><span class="chip">Excel</span><span class="chip">Google Sheets</span><span class="chip">ChatGPT</span><span class="chip">Claude</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="box">
+      <h3>B.Eng., Aeronautical &amp; Astronautical Engineering</h3>
+      <div class="sub">Kwara State University, Malete, Nigeria · Aug 2016 to Oct 2022</div>
+      <p>Training in aerodynamics, aircraft structures, flight mechanics, applied mathematics and computational methods. The engineering projects above build on this coursework.</p>
+    </div>
+    <div class="box">
+      <h3>Certification</h3>
+      <div class="sub">micro1 · Dec 2025</div>
+      <p>Transcriptionist</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <blockquote>
+      "Samson consistently demonstrates strong analytical thinking, attention to detail, and a solid understanding of AI evaluation standards. His ability to assess model outputs, identify quality issues, and provide clear, evidence-based feedback makes him a valuable contributor to AI research and data quality projects."
+      <cite>Project Lead, AI Research &amp; Evaluation Project</cite>
+    </blockquote>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p>Available now for remote full-time or contract work in AI coding-task evaluation, LLM evaluation and data quality. Based in Nigeria, UTC+1 (WAT).</p>
+    <div class="links">
+      <a href="mailto:fachesamson@gmail.com">fachesamson@gmail.com</a>
+      <a href="https://linkedin.com/in/samson-fache-9160311a3">LinkedIn</a>
+      <a href="https://github.com/fachesamson-bit">GitHub</a>
+    </div>
+    <small>© 2026 Samson Kehinde Fache</small>
+  </div>
+</footer>
+
+</body>
+</html>
